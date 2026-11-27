@@ -1,0 +1,14 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Local document review files
+.review/
+
+# macOS archive metadata
+__MACOSX/
+.DS_Store
+._*
