@@ -12,3 +12,9 @@ __pycache__/
 __MACOSX/
 .DS_Store
 ._*
+
+# Local laboratory source material and temporary files
+Вихідні_матеріали_ЛР1_ЛР4/
+~$*.docx
+*.tmp
+Thumbs.db

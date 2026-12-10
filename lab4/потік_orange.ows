@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scheme version="2.0" title="ЛР4 — Федоришин — варіант 19" description="Відкрити ряд_для_orange.csv у File; у Select Columns призначити price цільовою. Потік створено програмно; GUI потребує перевірки.">
+  <nodes>
+    <node id="0" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="File" position="(80, 250)" />
+    <node id="1" name="Select Columns" qualified_name="Orange.widgets.data.owselectcolumns.OWSelectAttributes" project_name="Orange3" version="" title="Select Columns — price → Target" position="(260, 250)" />
+    <node id="2" name="Form Timeseries" qualified_name="orangecontrib.timeseries.widgets.owtabletotimeseries.OWTableToTimeseries" project_name="Orange3-Timeseries" version="" title="Form Timeseries" position="(450, 250)" />
+    <node id="3" name="Interpolate" qualified_name="orangecontrib.timeseries.widgets.owinterpolate.OWInterpolate" project_name="Orange3-Timeseries" version="" title="Interpolate" position="(640, 250)" />
+    <node id="4" name="Line Chart" qualified_name="orangecontrib.timeseries.widgets.owlinechart.OWLineChart" project_name="Orange3-Timeseries" version="" title="Line Chart" position="(850, 60)" />
+    <node id="5" name="Correlogram" qualified_name="orangecontrib.timeseries.widgets.owcorrelogram.OWCorrelogram" project_name="Orange3-Timeseries" version="" title="Correlogram" position="(850, 180)" />
+    <node id="6" name="Difference" qualified_name="orangecontrib.timeseries.widgets.owdifference.OWDifference" project_name="Orange3-Timeseries" version="" title="Difference" position="(850, 310)" />
+    <node id="7" name="Seasonal Adjustment" qualified_name="orangecontrib.timeseries.widgets.owseasonaladjustment.OWSeasonalAdjustment" project_name="Orange3-Timeseries" version="" title="Seasonal Adjustment" position="(850, 450)" />
+    <node id="8" name="ARIMA Model" qualified_name="orangecontrib.timeseries.widgets.owarimamodel.OWARIMAModel" project_name="Orange3-Timeseries" version="" title="ARIMA Model" position="(850, 610)" />
+    <node id="9" name="Model Evaluation" qualified_name="orangecontrib.timeseries.widgets.owmodelevaluation.OWModelEvaluation" project_name="Orange3-Timeseries" version="" title="Model Evaluation" position="(1090, 610)" />
+    <node id="10" name="Line Chart" qualified_name="orangecontrib.timeseries.widgets.owlinechart.OWLineChart" project_name="Orange3-Timeseries" version="" title="Line Chart" position="(1090, 450)" />
+    <node id="11" name="Correlogram" qualified_name="orangecontrib.timeseries.widgets.owcorrelogram.OWCorrelogram" project_name="Orange3-Timeseries" version="" title="Correlogram" position="(1090, 310)" />
+  </nodes>
+  <links>
+    <link id="0" source_node_id="0" source_channel="Data" sink_node_id="1" sink_channel="Data" enabled="true" />
+    <link id="1" source_node_id="1" source_channel="Data" sink_node_id="2" sink_channel="Data" enabled="true" />
+    <link id="2" source_node_id="2" source_channel="Time series" sink_node_id="3" sink_channel="Time series" enabled="true" />
+    <link id="3" source_node_id="3" source_channel="Interpolated time series" sink_node_id="4" sink_channel="Time series" enabled="true" />
+    <link id="4" source_node_id="3" source_channel="Interpolated time series" sink_node_id="5" sink_channel="Time series" enabled="true" />
+    <link id="5" source_node_id="3" source_channel="Interpolated time series" sink_node_id="6" sink_channel="Time series" enabled="true" />
+    <link id="6" source_node_id="3" source_channel="Interpolated time series" sink_node_id="7" sink_channel="Time series" enabled="true" />
+    <link id="7" source_node_id="3" source_channel="Interpolated time series" sink_node_id="8" sink_channel="Time series" enabled="true" />
+    <link id="8" source_node_id="3" source_channel="Interpolated time series" sink_node_id="9" sink_channel="Time series" enabled="true" />
+    <link id="9" source_node_id="8" source_channel="Time series model" sink_node_id="9" sink_channel="Time series model" enabled="true" />
+    <link id="10" source_node_id="7" source_channel="Time series" sink_node_id="10" sink_channel="Time series" enabled="true" />
+    <link id="11" source_node_id="6" source_channel="Time series" sink_node_id="11" sink_channel="Time series" enabled="true" />
+  </links>
+  <annotations />
+  <node_properties>
+    <properties node_id="0" format="literal">{'recent_paths': []}</properties>
+    <properties node_id="1" format="literal">{}</properties>
+    <properties node_id="2" format="literal">{'attribute': 'date', 'implied_sequence': 0, 'autocommit': True}</properties>
+    <properties node_id="3" format="literal">{'interpolation': 0, 'multivariate': False, 'autoapply': True, '__version__': 2}</properties>
+    <properties node_id="4" format="literal">{}</properties>
+    <properties node_id="5" format="literal">{'selection': ['price'], 'use_pacf': False, 'use_confint': True}</properties>
+    <properties node_id="6" format="literal">{'operation': 0, 'shift_period': 1, 'pending_selection': ['price'], 'autocommit': True}</properties>
+    <properties node_id="7" format="literal">{'n_periods': 12, 'decomposition': 0, 'selected': ['price'], 'autocommit': True}</properties>
+    <properties node_id="8" format="literal">{'p': 1, 'd': 1, 'q': 1, 'forecast_steps': 3, 'autocommit': True}</properties>
+    <properties node_id="9" format="literal">{'n_folds': 7, 'forecast_steps': 3, 'autocommit': True}</properties>
+    <properties node_id="10" format="literal">{}</properties>
+    <properties node_id="11" format="literal">{'use_pacf': False, 'use_confint': True}</properties>
+  </node_properties>
+</scheme>
